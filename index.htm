@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h1>İndi hesablayın</h1>
+            <div class="menu">
+                <button id="page1" onclick="turn(1)">Kredit</button>
+                <button id="page2" onclick="turn(2)">Depozit</button>
+                <button id="page3" onclick="turn(3)">Avtomobil krediti</button>
+                <button id="page4" onclick="turn(4)">İpoteka</button>
+            </div>
+            <div>
+                <div id="id1" class="calculate">
+                    <div class="calculaterng">
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Məbləğ</p>
+                                <p id="mebleg">10000₼</p>
+                            </div>
+                            <input id="meblegid" type="range" min="300" max="50000" oninput="meblegadd(mebleg)" />
+                            <div class="flx">
+                                <p class="opct">300 ₼</p>
+                                <p class="opct">50000 ₼</p>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Müddət</p>
+                                <p id="muddet">12 ay</p>
+                            </div>
+                            <input id="muddetid" type="range" min="3" max="59" oninput="muddetadd(muddet)" />
+                            <div class="flx">
+                                <p class="opct">3 ay</p>
+                                <p class="opct">59 ay</p>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Faiz dərəcəsi</p>
+                                <p id="faiz">12%</p>
+                            </div>
+                            <input id="faizid" type="range" min="10" max="37" oninput="faizadd(faiz)" />
+                            <div class="flx">
+                                <p class="opct">10.9 %</p>
+                                <p class="opct">37.7 %</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calculateshow">
+                        <p class="pt">Aylıq kredit ödənişi</p>
+                        <h2 id="kreditodenis" class="pb">888.49 ₼</h2>
+                        <button>Davam et</button>
+                    </div>
+                </div>
+                <div id="id2" class="calculate">
+                    <div class="calculaterng">
+                        <div class="flx">
+                            <div class="bgboz p borderr">
+                                <button onclick="year(1)" class="btn1 borderr p">Hər ay</button>
+                                <button onclick="year(2)" class="btn1 borderr p">Hər il</button>
+                            </div>
+                            <div class="bgboz p borderr">
+                                <button class="btn1 borderr p">AZN</button>
+                                <button class="btn1 borderr p">USD</button>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Məbləğ</p>
+                                <p id="depo">10000</p>
+                            </div>
+                            <input id="depoid" oninput="depoadd(depo)" type="range" min="300" max="3000000" />
+                            <div class="flx">
+                                <p class="opct">300 ₼</p>
+                                <p class="opct">3000000 ₼</p>
+                            </div>
+                        </div>
+                        <div class="txt_align">
+                            <p>Müddət</p>
+                            <div class="flx2 m2">
+                                <button onclick="faizbtn(1)" class="btn2">3</button>
+                                <button onclick="faizbtn(2)" class="btn2">6</button>
+                                <button onclick="faizbtn(3)" class="btn2">12</button>
+                                <button onclick="faizbtn(4)" class="btn2">18</button>
+                                <button onclick="faizbtn(5)" class="btn2">24</button>
+                                <button onclick="faizbtn(6)" class="btn2">36</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calculateshow">
+                        <p class="pt">Ümumi qazanc</p>
+                        <h2 id="depoodenis" class="pb">888.49 ₼</h2>
+                        <hr />
+                        <div class="flx m2">
+                            <div>
+                                <p class="p">Hər ay ödənilən faiz</p>
+                                <h3 id="ayliqfaiz">66</h3>
+                            </div>
+                            <div>
+                                <p class="p">Faiz dərəcəsi</p>
+                                <h3 id="faizshow">8</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="id3" class="calculate">
+                    <div class="calculaterng">
+                        <div class="rng m">
+                            <div class="bgboz p borderr wdt m2">
+                                <button class="btn1 borderr p">Elektrik</button>
+                                <button class="btn1 borderr p">Hibrid</button>
+                                <button class="btn1 borderr p">Digər</button>
+                            </div>
+                            <div class="flx">
+                                <p class="opct">Avtomobilin qiyməti</p>
+                                <p id="qiymet">10000₼</p>
+                            </div>
+                            <input id="qiymetid" oninput="qiymetadd(qiymet)" type="range" min="300" max="500000" />
+                            <div class="flx">
+                                <p class="opct">300 ₼</p>
+                                <p class="opct">500000 ₼</p>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">İlkin ödəniş faizi</p>
+                                <p id="ilkinfaiz">20 %</p>
+                            </div>
+                            <input id="ilkinfaizid" oninput="ilkinfaizadd(ilkinfaiz)" type="range" min="10" max="90" />
+                            <div class="flx">
+                                <p class="opct">10 %</p>
+                                <p class="opct">90 %</p>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Kredit müddəti</p>
+                                <p id="krdmuddet">12%</p>
+                            </div>
+                            <input id="krdmuddetid" oninput="krdmuddetadd(krdmuddet)" type="range" min="3" max="60" />
+                            <div class="flx">
+                                <p class="opct">3 ay</p>
+                                <p class="opct">60 ay</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calculateshow">
+                        <p class="pt">Aylıq kredit ödənişi</p>
+                        <h2 id="avtoodenis" class="pb">888.49 ₼</h2>
+                        <hr />
+                        <div class="flx m2">
+                            <div>
+                                <p class="p">Kredit məbləği</p>
+                                <h3 id="umumiodenis1">270</h3>
+                            </div>
+                            <div>
+                                <p class="p">İllik faiz dərəcəsi</p>
+                                <h3>14 %</h3>
+                            </div>
+                        </div>
+                        <div class="flx m2">
+                            <div>
+                                <p class="p">Komissiya </p>
+                                <h3>2000 </h3>
+                            </div>
+                            <div>
+                                <p class="p">Ümumi ödəniş</p>
+                                <h3 id="umumiodenis2">270</h3>
+                            </div>
+                        </div>
+                        <button>Davam et</button>
+                    </div>
+                </div>
+                <div id="id4" class="calculate">
+                    <div class="calculaterng">
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Kredit məbləği</p>
+                                <p id="ipoteka">10000₼</p>
+                            </div>
+                            <input id="ipotekaid" oninput="ipotekaadd(ipoteka)" type="range" min="1" max="500000" />
+                            <div class="flx">
+                                <p class="opct">1 ₼</p>
+                                <p class="opct">500000 ₼</p>
+                            </div>
+                        </div>
+                        <div class="rng m">
+                            <div class="flx">
+                                <p class="opct">Müddət</p>
+                                <p id="ipomuddet">12 il</p>
+                            </div>
+                            <input id="ipomuddetid" oninput="ipomuddetadd(ipomuddet)" type="range" min="1" max="25" />
+                            <div class="flx">
+                                <p class="opct">1 il</p>
+                                <p class="opct">25 il</p>
+                            </div>
+                        </div>
+                        <div class="txt_align">
+                            <p>İllik faiz dərəcəsi</p>
+                            <div class="flx2 m2">
+                                <button onclick="degree(1)" class="btn2">4%</button>
+                                <button onclick="degree(2)" class="btn2">7%</button>
+                                <button onclick="degree(3)" class="btn2">8%</button>
+                                <button onclick="degree(4)" class="btn2">11%</button>
+                                <button onclick="degree(5)" class="btn2">12%</button>
+                                <button onclick="degree(6)" class="btn2">13%</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="calculateshow">
+                        <p class="pt">Aylıq kredit ödənişi</p>
+                        <h2 id="faizodenisi" class="pb">888.49 ₼</h2>
+                        <hr />
+                        <div class="flx m2">
+                            <div>
+                                <p class="p">Kredit məbləği</p>
+                                <h3 id="krdmebleg">1</h3>
+                            </div>
+                            <div>
+                                <p class="p">İllik faiz dərəcəsi</p>
+                                <h3 id="yearfaiz">4</h3>
+                            </div>
+                        </div>
+                        <button>Davam et</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="index.js"></script>
+    </body>
+</html>

@@ -1,0 +1,109 @@
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    text-decoration: none;
+    list-style: none;
+    font-family: Arial, sans-serif;
+}
+body{padding: 16px;}
+.container {
+    margin: 40px auto;
+    text-align: center;
+}
+.menu {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin: 25px 0;
+}
+.menu button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+.calculate {
+    width: 100%;
+    flex-wrap: wrap;
+    display: none;
+}
+#id1{display: flex;}
+
+.calculate.active {display: flex;}
+
+.calculaterng{width: 100%;}
+.calculateshow{
+    width: 100%;
+    background: #1b63ed;
+    color: #fff;
+    padding: 25px;
+    text-align: center;
+    border-radius: 25px;
+    margin: 10px 0;
+}
+.calculateshow button{
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+
+.rng input{width: 100%;}
+
+.flx{display: flex; justify-content: space-between;}
+.flx2{display: flex; flex-wrap: wrap; gap: 15px;}
+.m {margin: 40px 0;}
+.m2 {margin: 20px 0;}
+.pb{padding: 5px 0 20px 0;}
+.pt{padding-top: 16px;}
+.opct{opacity: .6;}
+.bgboz{background: #f5f5f6;}
+.p{padding: 5px;}
+.borderr{border-radius: 5px;}
+.txt_align{text-align: left;}
+.wdt {width: 180px; justify-content: start;}
+
+.btn1{
+    background: #fff;
+    border: none;
+}
+.btn2 {
+    background: #f1f1f1;
+    border: none;
+    border-radius: 50%;
+    padding: 10px;
+}
+
+h1{
+    font-size: 46px;
+    line-height: 32px;
+    font-weight: 530;
+}
+h2 {
+    font-size: 40px;
+}
+
+@media only screen and (min-width: 768px){
+    .container {
+        max-width: 1000px;
+    }
+    .menu {
+        width: 400px;
+        margin: 25px auto;
+    }
+    .calculate {
+        display: none;
+        align-items: center;
+        gap: 60px;
+        flex-wrap: wrap;
+    }
+    .calculaterng{width: 52%;}
+    .calculateshow{width: 38%;}
+}
